@@ -1,21 +1,21 @@
-#
-# To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html
-#
 Pod::Spec.new do |s|
   s.name             = 'simple_auth_flutter'
   s.version          = '0.0.1'
-  s.summary          = 'A new flutter plugin project.'
-  s.description      = <<-DESC
-A new flutter plugin project.
-                       DESC
-  s.homepage         = 'http://example.com'
+  s.summary          = 'SimpleAuth plugin for Flutter (modernized for iOS 18)'
+  s.description      = 'Updated version of simple_auth_flutter compatible with iOS 18 and Flutter 3.27.4'
+  s.homepage         = 'https://bitverse.io'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Your Company' => 'email@example.com' }
+  s.author           = { 'Bitverse' => 'support@bitverse.io' }
   s.source           = { :path => '.' }
+
   s.source_files = 'Classes/**/*.{h,m}'
   s.public_header_files = 'Classes/**/*.h'
-  s.dependency 'Flutter'
-  s.weak_frameworks = "SafariServices"  
-  s.ios.deployment_target = '8.0'
-end
 
+  s.dependency 'Flutter'
+
+  # ✅ 必须使用强依赖
+  s.frameworks = 'SafariServices', 'AuthenticationServices'
+
+  # ✅ iOS 18 环境最低要求 iOS 12+
+  s.ios.deployment_target = '12.0'
+end
